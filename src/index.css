@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 20%;
+
+    --card: 30 60% 98%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 30 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 30% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 30 15% 90%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 30 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 15% 85%;
+    --ring: 30 95% 55%;
+
+    --radius: 0.5rem;
+
+    --gray-50: 30 20% 98%;
+    --gray-100: 30 15% 96%;
+    --gray-200: 30 10% 90%;
+    --gray-300: 30 8% 83%;
+    --gray-400: 220 5% 64%;
+    --gray-500: 220 5% 45%;
+    --gray-600: 220 10% 40%;
+    --gray-800: 220 15% 20%;
+    --gray-900: 220 20% 12%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 30 30% 85%;
+
+    --card: 220 18% 14%;
+    --card-foreground: 30 30% 85%;
+
+    --popover: 220 18% 14%;
+    --popover-foreground: 30 30% 85%;
+
+    --primary: 30 95% 55%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 30 30% 85%;
+
+    --muted: 220 12% 20%;
+    --muted-foreground: 30 15% 55%;
+
+    --accent: 30 95% 55%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 22%;
+    --input: 220 12% 25%;
+    --ring: 30 95% 55%;
+
+    --gray-50: 220 15% 15%;
+    --gray-100: 220 12% 20%;
+    --gray-200: 220 10% 28%;
+    --gray-300: 220 8% 38%;
+    --gray-400: 30 10% 50%;
+    --gray-500: 30 15% 60%;
+    --gray-600: 30 20% 70%;
+    --gray-800: 30 25% 82%;
+  }
+}
+
+@layer utilities {
+  .animate-marquee-rtl {
+    animation: marquee-rtl 40s linear infinite;
+  }
+  
+  .animate-marquee-rtl:hover {
+    animation-play-state: paused;
+  }
+
+  /* Custom styles for react-medium-image-zoom dark mode support */
+  [data-rmiz-modal-overlay] {
+    background-color: hsl(var(--background) / 0.95) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .dark [data-rmiz-modal-overlay] {
+    background-color: hsl(var(--background) / 0.95) !important;
+  }
+
+  [data-rmiz-modal-img] {
+    border-radius: 0.5rem;
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  /* Global focus styles for keyboard navigation */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Skip to content link */
+  .skip-to-content {
+    @apply absolute left-0 top-0 z-[100] -translate-y-full bg-foreground text-background px-6 py-3 text-sm uppercase tracking-widest;
+    @apply focus:translate-y-0 transition-transform duration-200;
+  }
+}
